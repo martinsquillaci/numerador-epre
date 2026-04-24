@@ -1,0 +1,859 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;900&family=Barlow+Condensed:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --epre-blue:#003B7A;
+  --epre-blue-dark:#002855;
+  --epre-blue-light:#0056AE;
+  --epre-gold:#F5A800;
+  --epre-gold-dark:#D48F00;
+  --epre-red:#C8102E;
+  --epre-green:#2E7D32;
+  --epre-cyan:#0097A7;
+  --bg:#F0F4F8;
+  --card:#FFFFFF;
+  --text:#1A2332;
+  --text2:#4A5568;
+  --border:#D1DCE8;
+  --shadow:0 2px 12px rgba(0,59,122,0.12);
+  --shadow-lg:0 8px 32px rgba(0,59,122,0.18);
+}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+.nav{background:var(--epre-blue-dark);padding:0;display:flex;align-items:stretch;border-bottom:3px solid var(--epre-gold)}
+.nav-logo{display:flex;align-items:center;gap:10px;padding:10px 18px;background:var(--epre-blue-dark);border-right:1px solid rgba(255,255,255,0.1)}
+.logo-circle{width:40px;height:40px;background:var(--epre-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;color:var(--epre-blue-dark);flex-shrink:0}
+.logo-text{color:#fff;font-size:11px;line-height:1.3;font-weight:500}
+.logo-text strong{display:block;font-size:13px;font-weight:700;color:var(--epre-gold)}
+.nav-tabs{display:flex;flex:1;overflow-x:auto}
+.nav-tab{padding:12px 14px;color:rgba(255,255,255,0.7);font-size:11px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;text-transform:uppercase;letter-spacing:.5px;border-top:none;border-left:none;border-right:none;background:none;font-family:'Barlow',sans-serif}
+.nav-tab:hover{color:#fff;background:rgba(255,255,255,0.05)}
+.nav-tab.active{color:var(--epre-gold);border-bottom-color:var(--epre-gold);background:rgba(245,168,0,0.08)}
+.nav-clock{display:flex;align-items:center;gap:8px;padding:0 16px;color:rgba(255,255,255,0.9);font-size:13px;font-family:'Barlow Condensed',sans-serif;font-weight:600;border-left:1px solid rgba(255,255,255,0.1)}
+.nav-clock span{color:var(--epre-gold);font-size:18px;font-weight:700}
+
+/* SCREENS */
+.screen{display:none;animation:fadeIn .3s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* TOTEM */
+.totem-wrap{max-width:520px;margin:0 auto;padding:20px 16px}
+.totem-header{background:linear-gradient(135deg,var(--epre-blue),var(--epre-blue-light));color:#fff;padding:24px;border-radius:16px;text-align:center;margin-bottom:20px;position:relative;overflow:hidden}
+.totem-header::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:var(--epre-gold);opacity:.15;border-radius:50%}
+.totem-header::after{content:'';position:absolute;bottom:-20px;left:-20px;width:80px;height:80px;background:var(--epre-gold);opacity:.1;border-radius:50%}
+.totem-logo{width:56px;height:56px;background:var(--epre-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;color:var(--epre-blue-dark);margin:0 auto 12px}
+.totem-header h2{font-size:20px;font-weight:700;margin-bottom:4px}
+.totem-header p{font-size:12px;opacity:.85}
+
+.form-section{background:var(--card);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.form-section h3{font-size:14px;font-weight:700;color:var(--epre-blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.form-section h3::before{content:'';width:4px;height:16px;background:var(--epre-gold);border-radius:2px;flex-shrink:0}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.field input,.field select{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text);background:var(--bg);transition:border .2s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--epre-blue)}
+.field select{cursor:pointer}
+
+.motivos-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.motivo-btn{padding:10px 8px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);cursor:pointer;font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;color:var(--text2);text-align:center;transition:all .2s;line-height:1.3}
+.motivo-btn:hover{border-color:var(--epre-blue);color:var(--epre-blue);background:#EEF3FA}
+.motivo-btn.sel{border-color:var(--epre-blue);background:var(--epre-blue);color:#fff}
+.motivo-btn .icon{font-size:18px;display:block;margin-bottom:4px}
+
+.priority-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.priority-btn{padding:10px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);cursor:pointer;font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;color:var(--text2);transition:all .2s;display:flex;align-items:center;gap:8px}
+.priority-btn:hover,.priority-btn.sel{border-color:var(--epre-gold);background:#FFF8E6;color:var(--epre-gold-dark)}
+.priority-btn .p-icon{font-size:20px}
+
+.btn-primary{width:100%;padding:14px;background:var(--epre-blue);color:#fff;border:none;border-radius:10px;font-family:'Barlow',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.3px}
+.btn-primary:hover{background:var(--epre-blue-light);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+
+/* TICKET */
+.ticket-modal{display:none;position:fixed;inset:0;background:rgba(0,40,85,0.7);z-index:100;align-items:center;justify-content:center;padding:20px}
+.ticket-modal.show{display:flex}
+.ticket-card{background:#fff;border-radius:20px;padding:0;max-width:340px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.ticket-top{background:var(--epre-blue);color:#fff;padding:20px;text-align:center}
+.ticket-top .t-logo{width:44px;height:44px;background:var(--epre-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;color:var(--epre-blue-dark);margin:0 auto 8px}
+.ticket-top h3{font-size:14px;font-weight:600;opacity:.9}
+.ticket-separator{height:0;border-top:2px dashed var(--border);margin:0 20px;position:relative}
+.ticket-separator::before,.ticket-separator::after{content:'';position:absolute;top:-10px;width:20px;height:20px;background:var(--bg);border-radius:50%}
+.ticket-separator::before{left:-30px}.ticket-separator::after{right:-30px}
+.ticket-body{padding:20px;text-align:center}
+.ticket-num{font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:900;color:var(--epre-blue);line-height:1}
+.ticket-box{font-size:14px;font-weight:600;color:var(--epre-gold-dark);margin-top:6px}
+.ticket-info{margin-top:14px;font-size:12px;color:var(--text2);line-height:1.7}
+.qr-placeholder{width:90px;height:90px;background:var(--bg);border:2px solid var(--border);border-radius:8px;margin:14px auto 0;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--text2)}
+.qr-inner{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px}
+.qr-cell{border-radius:1px}
+.ticket-footer{padding:16px 20px;background:var(--bg);border-top:1px solid var(--border);display:flex;gap:8px}
+.btn-close{flex:1;padding:10px;border:1.5px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--text2);transition:all .2s}
+.btn-close:hover{border-color:var(--epre-blue);color:var(--epre-blue)}
+.btn-print{flex:1;padding:10px;background:var(--epre-gold);border:none;border-radius:8px;cursor:pointer;font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;color:var(--epre-blue-dark);transition:all .2s}
+.btn-print:hover{background:var(--epre-gold-dark)}
+
+/* SALA */
+.sala-wrap{padding:16px}
+.sala-header{background:linear-gradient(135deg,var(--epre-blue),var(--epre-blue-light));color:#fff;padding:16px 20px;border-radius:14px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.sala-header h2{font-size:18px;font-weight:700}
+.sala-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.sala-stat{background:var(--card);border-radius:10px;padding:12px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border)}
+.sala-stat .val{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:var(--epre-blue)}
+.sala-stat .lbl{font-size:10px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+
+.llamado-banner{background:linear-gradient(135deg,var(--epre-gold),#FFB800);border-radius:12px;padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;gap:16px;box-shadow:0 4px 16px rgba(245,168,0,0.3)}
+.llamado-icon{width:48px;height:48px;background:var(--epre-blue);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:22px}
+.llamado-num{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--epre-blue-dark);line-height:1}
+.llamado-det{font-size:12px;font-weight:600;color:var(--epre-blue-dark);opacity:.85}
+.llamado-name{font-size:15px;font-weight:700;color:var(--epre-blue-dark)}
+
+.boxes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.box-card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow);border:2px solid var(--border);transition:all .2s}
+.box-card.ocupado{border-color:var(--epre-blue);background:#EEF3FA}
+.box-card.libre{border-color:var(--epre-green);background:#E8F5E9}
+.box-card.llamando{border-color:var(--epre-gold);background:#FFF8E6;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,168,0,0.4)}50%{box-shadow:0 0 0 8px rgba(245,168,0,0)}}
+.box-num{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--epre-blue)}
+.box-status{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.box-status.s-ocupado{color:var(--epre-blue)}.box-status.s-libre{color:var(--epre-green)}.box-status.s-llamando{color:var(--epre-gold-dark)}
+.box-person{font-size:12px;color:var(--text2);margin-top:4px;font-weight:500}
+.box-timer{font-size:11px;color:var(--text2);margin-top:2px;font-family:'Barlow Condensed',sans-serif}
+
+.cola-section{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.cola-section h3{font-size:13px;font-weight:700;color:var(--epre-blue);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px}
+.cola-items{display:flex;flex-direction:column;gap:6px}
+.cola-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg)}
+.cola-item.priority{border-left:3px solid var(--epre-gold);background:#FFFDF0}
+.cola-num{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--epre-blue);min-width:40px}
+.cola-name{flex:1;font-size:13px;font-weight:600;color:var(--text)}
+.cola-motivo{font-size:11px;color:var(--text2)}
+.cola-wait{font-size:11px;color:var(--text2);font-family:'Barlow Condensed',sans-serif}
+.badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;text-transform:uppercase}
+.badge-gold{background:var(--epre-gold);color:var(--epre-blue-dark)}
+.badge-blue{background:var(--epre-blue);color:#fff}
+.badge-red{background:var(--epre-red);color:#fff}
+
+/* BOX SCREEN */
+.box-wrap{padding:16px}
+.box-selector{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}
+.box-sel-btn{flex-shrink:0;padding:8px 14px;border:1.5px solid var(--border);border-radius:8px;background:var(--card);cursor:pointer;font-family:'Barlow',sans-serif;font-size:12px;font-weight:700;color:var(--text2);transition:all .2s}
+.box-sel-btn.active{background:var(--epre-blue);color:#fff;border-color:var(--epre-blue)}
+.box-main{background:var(--card);border-radius:14px;padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px}
+.box-header{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.box-big-num{width:52px;height:52px;background:var(--epre-blue);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--epre-gold);flex-shrink:0}
+.box-header-info h3{font-size:18px;font-weight:700;color:var(--epre-blue)}
+.box-header-info p{font-size:13px;color:var(--text2);font-weight:500}
+.current-turn{background:linear-gradient(135deg,#EEF3FA,#E3EBF7);border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid #C5D5E9}
+.current-turn h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--epre-blue);margin-bottom:10px}
+.turn-num-big{font-family:'Barlow Condensed',sans-serif;font-size:56px;font-weight:900;color:var(--epre-blue);line-height:1}
+.turn-name-big{font-size:16px;font-weight:600;color:var(--text);margin-top:4px}
+.turn-motivo-big{font-size:13px;color:var(--text2);margin-top:2px}
+.turn-timer{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:var(--epre-gold-dark);margin-top:8px}
+.turn-timer span{font-size:12px;font-weight:400;color:var(--text2);font-family:'Barlow',sans-serif}
+.box-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.btn-action{padding:12px;border:none;border-radius:10px;cursor:pointer;font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;transition:all .2s;letter-spacing:.2px}
+.btn-llamar{background:var(--epre-gold);color:var(--epre-blue-dark)}
+.btn-llamar:hover{background:var(--epre-gold-dark)}
+.btn-iniciar{background:var(--epre-green);color:#fff}
+.btn-iniciar:hover{background:#1B5E20}
+.btn-finalizar{background:var(--epre-blue);color:#fff}
+.btn-finalizar:hover{background:var(--epre-blue-dark)}
+.btn-skip{background:#fff;color:var(--epre-red);border:1.5px solid var(--epre-red)}
+.btn-skip:hover{background:#FEF2F4}
+
+.box-queue{background:var(--bg);border-radius:10px;padding:12px}
+.box-queue h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--text2);margin-bottom:8px}
+.queue-list{display:flex;flex-direction:column;gap:6px}
+.queue-item{display:flex;align-items:center;gap:8px;padding:8px;background:var(--card);border-radius:8px;border:1px solid var(--border)}
+.queue-n{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:var(--epre-blue);min-width:36px}
+.queue-inf{flex:1}
+.queue-inf .qname{font-size:12px;font-weight:600;color:var(--text)}
+.queue-inf .qmot{font-size:11px;color:var(--text2)}
+.btn-llamar-q{padding:6px 10px;background:var(--epre-blue);color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;transition:all .2s}
+.btn-llamar-q:hover{background:var(--epre-blue-light)}
+
+/* STATS */
+.stats-wrap{padding:16px}
+.stats-header{background:linear-gradient(135deg,var(--epre-blue-dark),var(--epre-blue));color:#fff;padding:16px 20px;border-radius:14px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.stats-header h2{font-size:18px;font-weight:700}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.kpi-card{background:var(--card);border-radius:12px;padding:16px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.kpi-card .kpi-val{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--epre-blue)}
+.kpi-card .kpi-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--text2);margin-top:3px}
+.kpi-card .kpi-sub{font-size:12px;color:var(--text2);margin-top:4px}
+.kpi-card.gold .kpi-val{color:var(--epre-gold-dark)}
+.kpi-card.green .kpi-val{color:var(--epre-green)}
+.kpi-card.red .kpi-val{color:var(--epre-red)}
+
+.chart-section{background:var(--card);border-radius:12px;padding:16px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px}
+.chart-section h3{font-size:13px;font-weight:700;color:var(--epre-blue);text-transform:uppercase;letter-spacing:.4px;margin-bottom:12px}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:100px;padding:0 4px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{width:100%;background:var(--epre-blue);border-radius:4px 4px 0 0;transition:all .3s;min-height:4px;position:relative}
+.bar:hover{background:var(--epre-blue-light)}
+.bar-lbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--epre-blue)}
+.bar-name{font-size:9px;color:var(--text2);font-weight:600;text-transform:uppercase}
+
+.motivos-chart{display:flex;flex-direction:column;gap:8px}
+.motivo-row{display:flex;align-items:center;gap:8px}
+.motivo-name{font-size:12px;font-weight:500;color:var(--text);min-width:120px}
+.motivo-bar-wrap{flex:1;background:var(--bg);border-radius:4px;height:12px;overflow:hidden}
+.motivo-bar{height:100%;border-radius:4px;background:var(--epre-blue);transition:all .3s}
+.motivo-count{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--epre-blue);min-width:24px;text-align:right}
+
+.export-btns{display:flex;gap:8px}
+.btn-export{flex:1;padding:12px;border:1.5px solid var(--epre-blue);border-radius:8px;background:#fff;cursor:pointer;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--epre-blue);display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s}
+.btn-export:hover{background:var(--epre-blue);color:#fff}
+.btn-export.gold{border-color:var(--epre-gold-dark);color:var(--epre-gold-dark)}
+.btn-export.gold:hover{background:var(--epre-gold);color:var(--epre-blue-dark)}
+
+/* RECEPCION */
+.recep-wrap{padding:16px}
+.recep-header{background:linear-gradient(135deg,var(--epre-blue),var(--epre-cyan));color:#fff;padding:16px 20px;border-radius:14px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.recep-header h2{font-size:18px;font-weight:700}
+.recep-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.recep-kpi{background:var(--card);border-radius:10px;padding:12px;box-shadow:var(--shadow);text-align:center;border:1px solid var(--border)}
+.recep-kpi .rval{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900}
+.recep-kpi .rlbl{font-size:9px;text-transform:uppercase;letter-spacing:.4px;font-weight:600;color:var(--text2);margin-top:2px}
+.blue-val{color:var(--epre-blue)}.gold-val{color:var(--epre-gold-dark)}.green-val{color:var(--epre-green)}
+
+.turno-table{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px}
+.turno-table-header{display:grid;grid-template-columns:55px 1fr 90px 70px 70px 60px;gap:0;background:var(--epre-blue);color:#fff;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.turno-table-header div{padding:10px 8px}
+.turno-row{display:grid;grid-template-columns:55px 1fr 90px 70px 70px 60px;gap:0;border-bottom:1px solid var(--border);transition:background .15s;font-size:12px}
+.turno-row:last-child{border-bottom:none}
+.turno-row:hover{background:#F5F8FC}
+.turno-row div{padding:9px 8px;display:flex;align-items:center}
+.turno-row .tnum{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:var(--epre-blue)}
+.status-pill{padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase}
+.sp-espera{background:#FFF3CD;color:#856404}.sp-atendido{background:#D4EDDA;color:#155724}.sp-llamado{background:#CCE5FF;color:#004085}.sp-ausente{background:#F8D7DA;color:#721C24}
+
+.btn-voicecall{padding:8px 12px;background:var(--epre-gold);border:none;border-radius:8px;cursor:pointer;font-family:'Barlow',sans-serif;font-size:11px;font-weight:700;color:var(--epre-blue-dark);transition:all .2s;white-space:nowrap}
+.btn-voicecall:hover{background:var(--epre-gold-dark)}
+
+/* VOZ INDICATOR */
+.voice-banner{position:fixed;bottom:0;left:0;right:0;background:var(--epre-gold);color:var(--epre-blue-dark);padding:12px 20px;display:flex;align-items:center;gap:12px;z-index:200;transform:translateY(100%);transition:transform .4s}
+.voice-banner.show{transform:translateY(0)}
+.voice-icon{font-size:24px;animation:speak .5s ease-in-out infinite alternate}
+@keyframes speak{from{transform:scale(1)}to{transform:scale(1.2)}}
+.voice-text{font-size:14px;font-weight:700;flex:1}
+.voice-sub{font-size:12px;font-weight:500;opacity:.85}
+
+/* TABS indicator line */
+.screen-badge{display:inline-block;background:var(--epre-gold);color:var(--epre-blue-dark);border-radius:10px;font-size:9px;font-weight:700;padding:1px 5px;margin-left:4px;vertical-align:middle}
+
+.divider-line{height:1px;background:var(--border);margin:12px 0}
+
+.totem-step{display:none}
+.totem-step.active-step{display:block}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="logo-circle">EPRE</div>
+    <div class="logo-text"><strong>EPRE</strong>Mendoza · Sistema de Turnos</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showScreen('totem')">🖥 Tótem</button>
+    <button class="nav-tab" onclick="showScreen('recepcion')">🗂 Recepción <span class="screen-badge" id="badge-recep">0</span></button>
+    <button class="nav-tab" onclick="showScreen('sala')">📺 Sala Espera</button>
+    <button class="nav-tab" onclick="showScreen('boxes')">💼 Boxes <span class="screen-badge" id="badge-boxes">6</span></button>
+    <button class="nav-tab" onclick="showScreen('estadisticas')">📊 Estadísticas</button>
+  </div>
+  <div class="nav-clock">🕐 <span id="clock-time">--:--</span></div>
+</nav>
+
+<!-- TOTEM -->
+<div class="screen active" id="screen-totem">
+<div class="totem-wrap">
+  <div class="totem-header">
+    <div class="totem-logo">EPRE</div>
+    <h2>Solicitar Turno de Atención</h2>
+    <p>Ente Provincial Regulador Eléctrico · Mendoza</p>
+  </div>
+
+  <div class="totem-step active-step" id="step1">
+    <div class="form-section">
+      <h3>Datos personales</h3>
+      <div class="field"><label>Nombre completo *</label><input type="text" id="totem-nombre" placeholder="Ej: Juan García"></div>
+      <div class="field"><label>DNI *</label><input type="text" id="totem-dni" placeholder="Ej: 28.450.123" maxlength="12"></div>
+      <div class="field"><label>Correo electrónico (opcional)</label><input type="email" id="totem-email" placeholder="ejemplo@correo.com"></div>
+    </div>
+    <div class="form-section">
+      <h3>Prioridad</h3>
+      <div class="priority-btns">
+        <button class="priority-btn" id="pb-normal" onclick="selectPriority('normal')"><span class="p-icon">👤</span> Atención normal</button>
+        <button class="priority-btn" id="pb-mayor" onclick="selectPriority('mayor')"><span class="p-icon">👴</span> Adulto mayor</button>
+        <button class="priority-btn" id="pb-embarazada" onclick="selectPriority('embarazada')"><span class="p-icon">🤱</span> Embarazada</button>
+        <button class="priority-btn" id="pb-discapacidad" onclick="selectPriority('discapacidad')"><span class="p-icon">♿</span> Discapacidad</button>
+      </div>
+    </div>
+    <div class="form-section">
+      <h3>Motivo del trámite</h3>
+      <div class="motivos-grid">
+        <button class="motivo-btn" onclick="selectMotivo(this,'Corte de Servicio')"><span class="icon">⚡</span>Corte de servicio</button>
+        <button class="motivo-btn" onclick="selectMotivo(this,'Alta Facturación')"><span class="icon">💰</span>Alta facturación</button>
+        <button class="motivo-btn" onclick="selectMotivo(this,'Atención Comercial')"><span class="icon">📋</span>Atención comercial</button>
+        <button class="motivo-btn" onclick="selectMotivo(this,'Daños')"><span class="icon">⚠️</span>Daños</button>
+        <button class="motivo-btn" onclick="selectMotivo(this,'Conexiones Eléctricas')"><span class="icon">🔌</span>Conexiones eléctricas</button>
+        <button class="motivo-btn" onclick="selectMotivo(this,'Subsidios')"><span class="icon">💳</span>Subsidios</button>
+        <button class="motivo-btn" onclick="selectMotivo(this,'Jubilados')"><span class="icon">🏅</span>Jubilados</button>
+        <button class="motivo-btn" onclick="selectMotivo(this,'Otro Reclamo')"><span class="icon">📝</span>Otro reclamo</button>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="solicitarTurno()">SOLICITAR TURNO →</button>
+  </div>
+</div>
+</div>
+
+<!-- RECEPCION -->
+<div class="screen" id="screen-recepcion">
+<div class="recep-wrap">
+  <div class="recep-header">
+    <div>
+      <h2>Panel de Recepción</h2>
+      <p style="font-size:12px;opacity:.85;margin-top:2px">Gestión y monitoreo de cola de espera</p>
+    </div>
+    <button class="btn-primary" style="width:auto;padding:8px 16px;font-size:13px" onclick="showScreen('totem')">+ Nuevo turno</button>
+  </div>
+  <div class="recep-kpis">
+    <div class="recep-kpi"><div class="rval blue-val" id="r-total">0</div><div class="rlbl">Total hoy</div></div>
+    <div class="recep-kpi"><div class="rval gold-val" id="r-espera">0</div><div class="rlbl">En espera</div></div>
+    <div class="recep-kpi"><div class="rval green-val" id="r-atendidos">0</div><div class="rlbl">Atendidos</div></div>
+  </div>
+  <div class="turno-table">
+    <div class="turno-table-header">
+      <div>#</div><div>Persona</div><div>Motivo</div><div>Box</div><div>Estado</div><div>Acción</div>
+    </div>
+    <div id="recep-tabla"></div>
+  </div>
+</div>
+</div>
+
+<!-- SALA ESPERA -->
+<div class="screen" id="screen-sala">
+<div class="sala-wrap">
+  <div class="sala-header">
+    <div>
+      <h2>Sala de Espera — EPRE Mendoza</h2>
+      <p style="font-size:12px;opacity:.85;margin-top:2px">Turnos en tiempo real</p>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:12px;opacity:.8">Fecha</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700" id="sala-fecha">--</div>
+    </div>
+  </div>
+  <div class="sala-stats">
+    <div class="sala-stat"><div class="val" id="ss-espera">0</div><div class="lbl">En espera</div></div>
+    <div class="sala-stat"><div class="val" id="ss-atend">0</div><div class="lbl">Atendidos</div></div>
+    <div class="sala-stat"><div class="val" id="ss-tiempo">0'</div><div class="lbl">Espera prom.</div></div>
+  </div>
+  <div class="llamado-banner" id="llamado-banner" style="display:none">
+    <div class="llamado-icon">🔔</div>
+    <div>
+      <div class="llamado-num" id="ult-llamado-num">---</div>
+      <div class="llamado-name" id="ult-llamado-name">---</div>
+      <div class="llamado-det" id="ult-llamado-det">---</div>
+    </div>
+    <div style="margin-left:auto;text-align:right">
+      <div style="font-size:11px;font-weight:700;color:var(--epre-blue-dark);opacity:.8">DIRÍJASE AL</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--epre-blue-dark)" id="ult-llamado-box">BOX -</div>
+    </div>
+  </div>
+  <div class="boxes-grid" id="sala-boxes"></div>
+  <div class="cola-section">
+    <h3>Cola de espera</h3>
+    <div class="cola-items" id="cola-items"></div>
+  </div>
+</div>
+</div>
+
+<!-- BOXES -->
+<div class="screen" id="screen-boxes">
+<div class="box-wrap">
+  <div class="box-selector" id="box-selector"></div>
+  <div id="box-content"></div>
+</div>
+</div>
+
+<!-- ESTADISTICAS -->
+<div class="screen" id="screen-estadisticas">
+<div class="stats-wrap">
+  <div class="stats-header">
+    <div>
+      <h2>Estadísticas del Día</h2>
+      <p style="font-size:12px;opacity:.85;margin-top:2px">Resumen de atención — EPRE Mendoza</p>
+    </div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700" id="stats-fecha">--</div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-val" id="kpi-total">0</div><div class="kpi-lbl">Atenciones totales</div><div class="kpi-sub">Turno más alto emitido</div></div>
+    <div class="kpi-card gold"><div class="kpi-val" id="kpi-espera-prom">0'</div><div class="kpi-lbl">Espera promedio</div><div class="kpi-sub">Desde llegada a llamado</div></div>
+    <div class="kpi-card green"><div class="kpi-val" id="kpi-aten-prom">0'</div><div class="kpi-lbl">Atención promedio</div><div class="kpi-sub">Duración por turno</div></div>
+    <div class="kpi-card red"><div class="kpi-val" id="kpi-ausentes">0</div><div class="kpi-lbl">Ausentes</div><div class="kpi-sub">No se presentaron</div></div>
+  </div>
+  <div class="chart-section">
+    <h3>Atenciones por Box</h3>
+    <div class="bar-chart" id="bar-boxes"></div>
+  </div>
+  <div class="chart-section">
+    <h3>Motivos de consulta</h3>
+    <div class="motivos-chart" id="motivos-chart"></div>
+  </div>
+  <div class="export-btns">
+    <button class="btn-export" onclick="exportarExcel()">📊 Exportar Excel</button>
+    <button class="btn-export gold" onclick="exportarPDF()">📄 Exportar PDF</button>
+  </div>
+</div>
+</div>
+
+<!-- TICKET MODAL -->
+<div class="ticket-modal" id="ticket-modal">
+<div class="ticket-card">
+  <div class="ticket-top">
+    <div class="t-logo">EPRE</div>
+    <h3>Ente Provincial Regulador Eléctrico · Mendoza</h3>
+  </div>
+  <div class="ticket-separator"></div>
+  <div class="ticket-body">
+    <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px">Número de turno</div>
+    <div class="ticket-num" id="ticket-numero">000</div>
+    <div class="ticket-box" id="ticket-box-asig">📍 Box asignado: —</div>
+    <div class="ticket-info">
+      <strong id="ticket-nombre-out">—</strong><br>
+      <span id="ticket-motivo-out">—</span><br>
+      <span id="ticket-prioridad-out">—</span>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:var(--text2)">Por favor espere en la sala. Será llamado por pantalla y audio.</div>
+    <div class="qr-placeholder">
+      <div id="qr-grid" class="qr-inner"></div>
+    </div>
+    <div style="font-size:9px;color:var(--text2);margin-top:6px;text-align:center" id="ticket-fecha-hora">—</div>
+  </div>
+  <div class="ticket-footer">
+    <button class="btn-close" onclick="closeTicket()">Cerrar</button>
+    <button class="btn-print" onclick="imprimirTicket()">🖨 Imprimir</button>
+  </div>
+</div>
+</div>
+
+<!-- VOICE BANNER -->
+<div class="voice-banner" id="voice-banner">
+  <div class="voice-icon">🔊</div>
+  <div>
+    <div class="voice-text" id="voice-text">Turno N° 001 — María González — Box 3</div>
+    <div class="voice-sub">Llamado por audio — diríjase al box indicado</div>
+  </div>
+</div>
+
+<script>
+// ===================== STATE =====================
+const BOXES = 6;
+let turnCounter = 0;
+let turnosHoy = [];
+let boxStates = Array.from({length:BOXES},(_,i)=>({id:i+1,estado:'libre',turnoActual:null,tiempoInicio:null,atendidos:0}));
+let selectedMotivo = null;
+let selectedPriority = 'normal';
+let activeBoxView = 1;
+let voiceTimeout = null;
+
+// ===================== INIT =====================
+function init(){
+  updateClock();
+  setInterval(updateClock,1000);
+  setInterval(updateTimers,1000);
+  renderBoxSelector();
+  renderBoxContent();
+  renderSala();
+  updateRecep();
+  updateStats();
+  generateQRGrid();
+  const now = new Date();
+  document.getElementById('sala-fecha').textContent = now.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('stats-fecha').textContent = now.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
+}
+
+function updateClock(){
+  const now = new Date();
+  document.getElementById('clock-time').textContent = now.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+  // Reset at 17:00
+  if(now.getHours()===17&&now.getMinutes()===0&&now.getSeconds()===0){
+    if(turnosHoy.some(t=>t.estado==='atendido')||turnCounter>0){resetDia();}
+  }
+}
+
+function resetDia(){
+  turnCounter=0;
+  turnosHoy=[];
+  boxStates=Array.from({length:BOXES},(_,i)=>({id:i+1,estado:'libre',turnoActual:null,tiempoInicio:null,atendidos:0}));
+  renderSala();updateRecep();updateStats();renderBoxContent();
+}
+
+// ===================== TOTEM =====================
+function selectMotivo(btn,motivo){
+  document.querySelectorAll('.motivo-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  selectedMotivo=motivo;
+}
+function selectPriority(p){
+  selectedPriority=p;
+  document.querySelectorAll('.priority-btn').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('pb-'+p).classList.add('sel');
+}
+
+function solicitarTurno(){
+  const nombre=document.getElementById('totem-nombre').value.trim();
+  const dni=document.getElementById('totem-dni').value.trim();
+  if(!nombre||!dni){alert('Por favor ingrese Nombre y DNI.');return;}
+  if(!selectedMotivo){alert('Por favor seleccione el motivo del trámite.');return;}
+  turnCounter++;
+  const num=String(turnCounter).padStart(3,'0');
+  const boxAsig=asignarBox();
+  const turno={
+    id:turnCounter,numero:num,nombre,dni,
+    email:document.getElementById('totem-email').value.trim(),
+    motivo:selectedMotivo,prioridad:selectedPriority,
+    box:boxAsig,estado:'espera',
+    horaIngreso:new Date(),horaLlamado:null,horaInicio:null,horaFin:null
+  };
+  if(selectedPriority!=='normal'){
+    turnosHoy.unshift(turno);
+  } else {
+    turnosHoy.push(turno);
+  }
+  mostrarTicket(turno);
+  document.getElementById('totem-nombre').value='';
+  document.getElementById('totem-dni').value='';
+  document.getElementById('totem-email').value='';
+  document.querySelectorAll('.motivo-btn').forEach(b=>b.classList.remove('sel'));
+  document.querySelectorAll('.priority-btn').forEach(b=>b.classList.remove('sel'));
+  selectedMotivo=null;selectedPriority='normal';
+  updateBadge();renderSala();updateRecep();updateStats();
+}
+
+function asignarBox(){
+  // Assign round-robin to free boxes first, then any box
+  const libre=boxStates.find(b=>b.estado==='libre');
+  if(libre) return libre.id;
+  // return least busy
+  return boxStates.reduce((a,b)=>a.atendidos<=b.atendidos?a:b).id;
+}
+
+// ===================== TICKET =====================
+function mostrarTicket(t){
+  document.getElementById('ticket-numero').textContent=t.numero;
+  document.getElementById('ticket-box-asig').textContent='📍 Box asignado: '+t.box;
+  document.getElementById('ticket-nombre-out').textContent=t.nombre;
+  document.getElementById('ticket-motivo-out').textContent=t.motivo;
+  document.getElementById('ticket-prioridad-out').textContent=t.prioridad==='normal'?'Atención normal':'⭐ Prioridad: '+t.prioridad;
+  document.getElementById('ticket-fecha-hora').textContent=new Date().toLocaleString('es-AR');
+  document.getElementById('ticket-modal').classList.add('show');
+}
+function closeTicket(){document.getElementById('ticket-modal').classList.remove('show');}
+function imprimirTicket(){window.print();}
+
+function generateQRGrid(){
+  const g=document.getElementById('qr-grid');
+  if(!g)return;
+  const pat=[1,1,1,1,1,0,1,1,0,1,0,1,1,1,1,0,1,1,1,1,0,0,1,1,0,1,0,0,0,1,0,1,1,1,1,1,0,1,0,1,1,0,0,1,1,1,1,0,0,1,1,0,1,1,1,0,1,0,1,0,1,0,0,1,1,0,1,0,0,0,0,1,1,1,0,1,1,1,0,0,0,0,1,0,1,1,0,0,1,0,0,1,0,1,0,0,0,1,0,0];
+  g.innerHTML='';
+  pat.forEach(v=>{const c=document.createElement('div');c.className='qr-cell';c.style.cssText=`width:9px;height:9px;background:${v?'#003B7A':'#fff'}`;g.appendChild(c);});
+}
+
+// ===================== VEMOS LOS BOXES =====================
+function renderBoxSelector(){
+  const sel=document.getElementById('box-selector');
+  sel.innerHTML='';
+  for(let i=1;i<=BOXES;i++){
+    const b=boxStates[i-1];
+    const btn=document.createElement('button');
+    btn.className='box-sel-btn'+(activeBoxView===i?' active':'');
+    btn.textContent='Box '+i+(b.estado==='libre'?' ✓':b.estado==='llamando'?' 🔔':'');
+    btn.onclick=()=>{activeBoxView=i;renderBoxSelector();renderBoxContent();};
+    sel.appendChild(btn);
+  }
+}
+
+function renderBoxContent(){
+  const box=boxStates[activeBoxView-1];
+  const cola=turnosHoy.filter(t=>t.estado==='espera'&&(t.box===activeBoxView||!turnosHoy.some(x=>x.estado==='espera'&&x.box===activeBoxView)));
+  const queueItems=turnosHoy.filter(t=>t.estado==='espera').slice(0,5);
+  let timerStr='00:00';
+  if(box.tiempoInicio){
+    const seg=Math.floor((Date.now()-box.tiempoInicio)/1000);
+    const m=Math.floor(seg/60).toString().padStart(2,'0');
+    const s=(seg%60).toString().padStart(2,'0');
+    timerStr=m+':'+s;
+  }
+  const turnoActual=box.turnoActual?turnosHoy.find(t=>t.id===box.turnoActual):null;
+  document.getElementById('box-content').innerHTML=`
+    <div class="box-main">
+      <div class="box-header">
+        <div class="box-big-num">${activeBoxView}</div>
+        <div class="box-header-info">
+          <h3>Box de Atención N° ${activeBoxView}</h3>
+          <p>Estado: <strong>${box.estado==='libre'?'🟢 Libre':box.estado==='ocupado'?'🔵 En atención':'🟡 Llamando'}</strong></p>
+        </div>
+      </div>
+      ${turnoActual?`
+      <div class="current-turn">
+        <h4>Turno en atención</h4>
+        <div class="turn-num-big">${turnoActual.numero}</div>
+        <div class="turn-name-big">${turnoActual.nombre}</div>
+        <div class="turn-motivo-big">${turnoActual.motivo}</div>
+        ${box.tiempoInicio?`<div class="turn-timer">⏱ ${timerStr} <span>en atención</span></div>`:''}
+      </div>`:`<div style="background:var(--bg);border-radius:10px;padding:20px;text-align:center;margin-bottom:14px;color:var(--text2);font-size:13px">Sin turno activo</div>`}
+      <div class="box-actions">
+        <button class="btn-action btn-llamar" onclick="llamarSiguiente(${activeBoxView})">🔔 Llamar turno</button>
+        <button class="btn-action btn-iniciar" onclick="iniciarAtencion(${activeBoxView})">▶ Iniciar atención</button>
+        <button class="btn-action btn-finalizar" onclick="finalizarAtencion(${activeBoxView})">✅ Finalizar</button>
+        <button class="btn-action btn-skip" onclick="saltarTurno(${activeBoxView})">⏭ Marcar ausente</button>
+      </div>
+      <div class="box-queue">
+        <h4>Cola de espera (${turnosHoy.filter(t=>t.estado==='espera').length} pendientes)</h4>
+        <div class="queue-list">
+          ${queueItems.length?queueItems.map(t=>`
+          <div class="queue-item">
+            <div class="queue-n">${t.numero}</div>
+            <div class="queue-inf">
+              <div class="qname">${t.nombre}</div>
+              <div class="qmot">${t.motivo} ${t.prioridad!=='normal'?'⭐':''}</div>
+            </div>
+            <button class="btn-llamar-q" onclick="llamarTurnoEspecifico(${t.id},${activeBoxView})">Llamar</button>
+          </div>`).join(''):'<div style="color:var(--text2);font-size:13px;padding:8px">No hay turnos en espera</div>'}
+        </div>
+      </div>
+    </div>`;
+}
+
+// ===================== ACCIONES BOX =====================
+function llamarSiguiente(boxId){
+  const siguiente=turnosHoy.find(t=>t.estado==='espera');
+  if(!siguiente){alert('No hay turnos en espera.');return;}
+  llamarTurnoEspecifico(siguiente.id,boxId);
+}
+
+function llamarTurnoEspecifico(turnoId,boxId){
+  const turno=turnosHoy.find(t=>t.id===turnoId);
+  if(!turno)return;
+  turno.estado='llamado';
+  turno.horaLlamado=new Date();
+  turno.box=boxId;
+  boxStates[boxId-1].estado='llamando';
+  boxStates[boxId-1].turnoActual=turnoId;
+  // Mostrar banner sala
+  document.getElementById('llamado-banner').style.display='flex';
+  document.getElementById('ult-llamado-num').textContent=turno.numero;
+  document.getElementById('ult-llamado-name').textContent=turno.nombre;
+  document.getElementById('ult-llamado-det').textContent=turno.motivo;
+  document.getElementById('ult-llamado-box').textContent='BOX '+boxId;
+  // Voz (doble)
+  anunciarVoz(turno,boxId);
+  updateAll();
+}
+
+function iniciarAtencion(boxId){
+  const box=boxStates[boxId-1];
+  if(!box.turnoActual){alert('Primero llame un turno.');return;}
+  const turno=turnosHoy.find(t=>t.id===box.turnoActual);
+  if(turno){turno.estado='atendido_en_curso';turno.horaInicio=new Date();}
+  box.estado='ocupado';
+  box.tiempoInicio=Date.now();
+  updateAll();
+}
+
+function finalizarAtencion(boxId){
+  const box=boxStates[boxId-1];
+  if(!box.turnoActual){alert('No hay atención activa.');return;}
+  const turno=turnosHoy.find(t=>t.id===box.turnoActual);
+  if(turno){turno.estado='atendido';turno.horaFin=new Date();}
+  box.atendidos++;
+  box.estado='libre';
+  box.turnoActual=null;
+  box.tiempoInicio=null;
+  updateAll();
+}
+
+function saltarTurno(boxId){
+  const box=boxStates[boxId-1];
+  if(!box.turnoActual){alert('No hay turno activo.');return;}
+  const turno=turnosHoy.find(t=>t.id===box.turnoActual);
+  if(turno)turno.estado='ausente';
+  box.estado='libre';
+  box.turnoActual=null;
+  box.tiempoInicio=null;
+  updateAll();
+}
+
+// ===================== VOZ =====================
+function anunciarVoz(turno,boxId){
+  const texto=`Turno número ${turno.numero}, ${turno.nombre}, diríjase al Box ${boxId}`;
+  document.getElementById('voice-text').textContent=`N° ${turno.numero} · ${turno.nombre} · Box ${boxId}`;
+  const banner=document.getElementById('voice-banner');
+  banner.classList.add('show');
+  if('speechSynthesis' in window){
+    const hablar=()=>{
+      const u=new SpeechSynthesisUtterance(texto);
+      u.lang='es-AR';u.rate=0.9;u.pitch=1;
+      window.speechSynthesis.speak(u);
+    };
+    hablar();
+    setTimeout(hablar,5000);
+  }
+  if(voiceTimeout)clearTimeout(voiceTimeout);
+  voiceTimeout=setTimeout(()=>banner.classList.remove('show'),12000);
+}
+
+// ===================== RENDER SALA =====================
+function renderSala(){
+  const espera=turnosHoy.filter(t=>t.estado==='espera');
+  const atendidos=turnosHoy.filter(t=>t.estado==='atendido');
+  document.getElementById('ss-espera').textContent=espera.length;
+  document.getElementById('ss-atend').textContent=atendidos.length;
+  const tiempos=atendidos.filter(t=>t.horaLlamado&&t.horaIngreso).map(t=>(t.horaLlamado-t.horaIngreso)/60000);
+  const prom=tiempos.length?Math.round(tiempos.reduce((a,b)=>a+b,0)/tiempos.length):0;
+  document.getElementById('ss-tiempo').textContent=prom+"'";
+  // boxes grid
+  const grid=document.getElementById('sala-boxes');
+  grid.innerHTML=boxStates.map(b=>`
+    <div class="box-card ${b.estado}">
+      <div class="box-num">BOX ${b.id}</div>
+      <div class="box-status s-${b.estado}">${b.estado==='libre'?'Libre':b.estado==='ocupado'?'En atención':'Llamando...'}</div>
+      ${b.turnoActual?`<div class="box-person">${(turnosHoy.find(t=>t.id===b.turnoActual)||{}).nombre||''}</div>`:''}
+      ${b.tiempoInicio?`<div class="box-timer">⏱ ${getTimerStr(b.tiempoInicio)}</div>`:''}
+      <div class="box-timer" style="margin-top:4px">Atendidos hoy: ${b.atendidos}</div>
+    </div>`).join('');
+  // cola
+  const items=document.getElementById('cola-items');
+  const cola=turnosHoy.filter(t=>t.estado==='espera'||t.estado==='llamado').slice(0,10);
+  items.innerHTML=cola.length?cola.map(t=>`
+    <div class="cola-item${t.prioridad!=='normal'?' priority':''}">
+      <div class="cola-num">${t.numero}</div>
+      <div style="flex:1">
+        <div class="cola-name">${t.nombre} ${t.prioridad!=='normal'?`<span class="badge badge-gold">⭐ ${t.prioridad}</span>`:''}</div>
+        <div class="cola-motivo">${t.motivo}</div>
+      </div>
+      <div class="cola-wait">${t.horaIngreso?Math.round((Date.now()-t.horaIngreso)/60000)+"' esp.":'—'}</div>
+      <span class="badge ${t.estado==='llamado'?'badge-blue':'badge-gold'}">${t.estado==='llamado'?'Llamado':'Espera'}</span>
+    </div>`).join(''):'<div style="color:var(--text2);font-size:13px;padding:8px;text-align:center">No hay turnos en cola</div>';
+}
+
+function getTimerStr(start){
+  const seg=Math.floor((Date.now()-start)/1000);
+  return Math.floor(seg/60).toString().padStart(2,'0')+':'+((seg%60).toString().padStart(2,'0'));
+}
+
+// ===================== RECEPCION =====================
+function updateRecep(){
+  const total=turnosHoy.length;
+  const espera=turnosHoy.filter(t=>t.estado==='espera'||t.estado==='llamado').length;
+  const atendidos=turnosHoy.filter(t=>t.estado==='atendido').length;
+  document.getElementById('r-total').textContent=total;
+  document.getElementById('r-espera').textContent=espera;
+  document.getElementById('r-atendidos').textContent=atendidos;
+  document.getElementById('badge-recep').textContent=espera;
+  const tabla=document.getElementById('recep-tabla');
+  tabla.innerHTML=turnosHoy.slice().reverse().map(t=>{
+    const espMin=t.horaIngreso?Math.round((Date.now()-t.horaIngreso)/60000):0;
+    const stCls=t.estado==='espera'?'sp-espera':t.estado==='atendido'?'sp-atendido':t.estado==='llamado'?'sp-llamado':'sp-ausente';
+    const stLbl=t.estado==='espera'?'Espera':t.estado==='atendido'?'Atendido':t.estado==='llamado'?'Llamado':'Ausente';
+    return `<div class="turno-row">
+      <div><span class="tnum">${t.numero}</span></div>
+      <div style="flex-direction:column;align-items:flex-start"><span style="font-weight:600;font-size:13px">${t.nombre}</span><span style="font-size:10px;color:var(--text2)">${t.dni}</span></div>
+      <div style="font-size:11px">${t.motivo}</div>
+      <div style="font-size:13px;font-weight:600;color:var(--epre-blue)">Box ${t.box}</div>
+      <div><span class="status-pill ${stCls}">${stLbl}</span></div>
+      <div>${t.estado==='espera'||t.estado==='llamado'?`<button class="btn-voicecall" onclick="llamarTurnoEspecifico(${t.id},${t.box})">🔔</button>`:''}</div>
+    </div>`;
+  }).join('')||'<div style="padding:20px;text-align:center;color:var(--text2);font-size:13px">No hay turnos registrados hoy</div>';
+}
+
+// ===================== STATS =====================
+function updateStats(){
+  const total=turnCounter;
+  const atendidos=turnosHoy.filter(t=>t.estado==='atendido');
+  const ausentes=turnosHoy.filter(t=>t.estado==='ausente').length;
+  document.getElementById('kpi-total').textContent=total;
+  document.getElementById('kpi-ausentes').textContent=ausentes;
+  const tesp=atendidos.filter(t=>t.horaLlamado&&t.horaIngreso).map(t=>(t.horaLlamado-t.horaIngreso)/60000);
+  const taten=atendidos.filter(t=>t.horaFin&&t.horaInicio).map(t=>(t.horaFin-t.horaInicio)/60000);
+  document.getElementById('kpi-espera-prom').textContent=(tesp.length?Math.round(tesp.reduce((a,b)=>a+b)/tesp.length):0)+"'";
+  document.getElementById('kpi-aten-prom').textContent=(taten.length?Math.round(taten.reduce((a,b)=>a+b)/taten.length):0)+"'";
+  // Bar chart
+  const maxAt=Math.max(...boxStates.map(b=>b.atendidos),1);
+  document.getElementById('bar-boxes').innerHTML=boxStates.map(b=>`
+    <div class="bar-wrap">
+      <div class="bar-lbl">${b.atendidos}</div>
+      <div class="bar" style="height:${Math.max(4,b.atendidos/maxAt*80)}px"></div>
+      <div class="bar-name">Box ${b.id}</div>
+    </div>`).join('');
+  // Motivos
+  const motivoCount={};
+  turnosHoy.forEach(t=>{motivoCount[t.motivo]=(motivoCount[t.motivo]||0)+1;});
+  const maxM=Math.max(...Object.values(motivoCount),1);
+  document.getElementById('motivos-chart').innerHTML=Object.entries(motivoCount).sort((a,b)=>b[1]-a[1]).map(([m,c])=>`
+    <div class="motivo-row">
+      <div class="motivo-name">${m}</div>
+      <div class="motivo-bar-wrap"><div class="motivo-bar" style="width:${c/maxM*100}%"></div></div>
+      <div class="motivo-count">${c}</div>
+    </div>`).join('')||'<div style="color:var(--text2);font-size:13px">Sin datos aún</div>';
+}
+
+function updateTimers(){
+  if(document.getElementById('screen-sala').classList.contains('active')||
+     document.getElementById('screen-boxes').classList.contains('active')){
+    renderSala();renderBoxContent();renderBoxSelector();
+  }
+}
+
+function updateBadge(){
+  const espera=turnosHoy.filter(t=>t.estado==='espera'||t.estado==='llamado').length;
+  document.getElementById('badge-recep').textContent=espera;
+  const libres=boxStates.filter(b=>b.estado==='libre').length;
+  document.getElementById('badge-boxes').textContent=libres+' libres';
+}
+
+function updateAll(){
+  renderSala();updateRecep();updateStats();renderBoxContent();renderBoxSelector();updateBadge();
+}
+
+// ===================== NAV =====================
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  const idx={'totem':0,'recepcion':1,'sala':2,'boxes':3,'estadisticas':4};
+  document.querySelectorAll('.nav-tab')[idx[name]].classList.add('active');
+  if(name==='sala')renderSala();
+  if(name==='estadisticas')updateStats();
+  if(name==='boxes'){renderBoxSelector();renderBoxContent();}
+  if(name==='recepcion')updateRecep();
+}
+
+// ===================== EXPORT =====================
+function exportarExcel(){
+  const csv=['#,Nombre,DNI,Motivo,Box,Estado,Ingreso,Fin'].concat(
+    turnosHoy.map(t=>`${t.numero},"${t.nombre}",${t.dni},"${t.motivo}",${t.box},${t.estado},"${t.horaIngreso?t.horaIngreso.toLocaleTimeString('es-AR'):'—'}","${t.horaFin?t.horaFin.toLocaleTimeString('es-AR'):'—'}"`)
+  ).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download='EPRE_Turnos_'+new Date().toLocaleDateString('es-AR').replace(/\//g,'-')+'.csv';
+  a.click();
+}
+function exportarPDF(){alert('En producción: el módulo PDF generará un reporte completo con gráficos del día.');}
+
+init();
+</script>
+</body>
+</html>
